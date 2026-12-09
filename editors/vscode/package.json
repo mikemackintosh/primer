@@ -1,0 +1,26 @@
+{
+  "name": "primer",
+  "displayName": "Primer",
+  "description": "Colouring for .er files, the word-based skin for Rust",
+  "version": "0.1.0",
+  "publisher": "primer",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "primer",
+        "aliases": ["Primer", "primer"],
+        "extensions": [".er"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "primer",
+        "scopeName": "source.primer",
+        "path": "./syntaxes/primer.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+[package]
+name = "primer"
+version = "0.1.0"
+edition = "2021"
+description = "A word-based reading and writing syntax for Rust. Converts losslessly both ways."
+
+[dependencies]
+serde_json = "1"
+syn = { version = "2", features = ["full", "visit"] }
+proc-macro2 = { version = "1", features = ["span-locations"] }

@@ -1,0 +1,123 @@
+{
+  "name": "Primer",
+  "scopeName": "source.primer",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#attributes" },
+    { "include": "#strings" },
+    { "include": "#lifetimes" },
+    { "include": "#chars" },
+    { "include": "#numbers" },
+    { "include": "#definitions" },
+    { "include": "#words" },
+    { "include": "#keywords" },
+    { "include": "#macros" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#calls" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.documentation.primer", "match": "//[/!].*$" },
+        { "name": "comment.line.double-slash.primer", "match": "//.*$" },
+        { "include": "#block-comment" }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.primer",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [{ "include": "#block-comment" }]
+    },
+    "attributes": {
+      "name": "meta.attribute.primer",
+      "begin": "#!?\\[",
+      "end": "\\]",
+      "patterns": [
+        { "include": "#strings" },
+        { "begin": "\\[", "end": "\\]", "patterns": [{ "include": "#strings" }] }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.raw.primer",
+          "begin": "\\b[bc]?r(#*)\"",
+          "end": "\"\\1"
+        },
+        {
+          "name": "string.quoted.double.primer",
+          "begin": "\\b[bc]?\"|\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.primer", "match": "\\\\(x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f_]+\\}|.)" },
+            { "name": "constant.other.placeholder.primer", "match": "\\{\\{|\\}\\}|\\{[^{}\"]*\\}" }
+          ]
+        }
+      ]
+    },
+    "lifetimes": {
+      "patterns": [
+        {
+          "match": "(?<![.\\w])(life|label) ([A-Za-z_]\\w*)\\b(?!\\s+(as|in|else|if|where|and|or|then|until|through|gives)\\b)",
+          "captures": {
+            "1": { "name": "storage.modifier.lifetime.primer" },
+            "2": { "name": "entity.name.type.lifetime.primer" }
+          }
+        },
+        { "name": "entity.name.type.lifetime.primer", "match": "'[A-Za-z_]\\w*\\b(?!')" }
+      ]
+    },
+    "chars": {
+      "name": "string.quoted.single.primer",
+      "match": "\\bb?'(\\\\(x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f_]+\\}|.)|[^\\\\'])'|'(\\\\(x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f_]+\\}|.)|[^\\\\'])'"
+    },
+    "numbers": {
+      "name": "constant.numeric.primer",
+      "match": "\\b(0x[0-9A-Fa-f_]+|0o[0-7_]+|0b[01_]+|[0-9][0-9_]*(\\.[0-9][0-9_]*)?([eE][+-]?[0-9_]+)?)([iuf](8|16|32|64|128|size))?\\b"
+    },
+    "words": {
+      "patterns": [
+        { "name": "keyword.operator.word.primer", "match": "(?<![.\\w#$])\\b(borrow|deref|not|and|or|gives|then|until|through)\\b" },
+        { "name": "keyword.operator.word.primer", "match": "(?<![.\\w#$])\\bgiven(?=\\()" },
+        { "name": "keyword.control.yield.primer", "match": "(?<![.\\w#$])\\byield\\b" },
+        { "match": "(\\.)(try)\\b", "captures": { "2": { "name": "keyword.control.try.primer" } } }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.primer", "match": "\\b(if|else|match|for|while|loop|in|return|break|continue|await)\\b" },
+        { "name": "keyword.other.primer", "match": "\\b(as|use|mod|pub|crate|super|where|unsafe|extern|async|move|dyn|impl)\\b" },
+        { "name": "storage.type.primer", "match": "\\b(fn|let|struct|enum|trait|type|const|static|union|macro_rules)\\b" },
+        { "name": "storage.modifier.primer", "match": "\\b(mut|ref)\\b" },
+        { "name": "variable.language.self.primer", "match": "\\bself\\b" },
+        { "name": "constant.language.primer", "match": "\\b(true|false)\\b" }
+      ]
+    },
+    "definitions": {
+      "patterns": [
+        { "match": "\\b(fn)\\s+(r#)?([A-Za-z_]\\w*)", "captures": { "1": { "name": "storage.type.primer" }, "3": { "name": "entity.name.function.primer" } } },
+        { "match": "\\b(struct|enum|trait|union)\\s+([A-Za-z_]\\w*)", "captures": { "1": { "name": "storage.type.primer" }, "2": { "name": "entity.name.type.primer" } } }
+      ]
+    },
+    "macros": {
+      "name": "entity.name.function.macro.primer",
+      "match": "\\b[A-Za-z_]\\w*!(?=\\s*[(\\[{])"
+    },
+    "types": {
+      "patterns": [
+        { "name": "support.type.primitive.primer", "match": "\\b(u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize|f32|f64|bool|char|str|Self)\\b" },
+        { "name": "entity.name.type.primer", "match": "\\b_*[A-Z]\\w*[a-z]\\w*\\b|\\b[A-Z]\\b" }
+      ]
+    },
+    "constants": {
+      "name": "constant.other.caps.primer",
+      "match": "\\b[A-Z][A-Z0-9_]+\\b"
+    },
+    "calls": {
+      "name": "entity.name.function.call.primer",
+      "match": "\\b(r#)?[a-z_]\\w*(?=\\(|\\[[^\\[\\]]*\\]\\()"
+    }
+  }
+}
