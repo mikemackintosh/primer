@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="primer: Rust, in words">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b0f0a"/>
+      <stop offset="0.55" stop-color="#2a130b"/>
+      <stop offset="1" stop-color="#120a14"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="0.5" stop-color="#ff6a2b"/>
+      <stop offset="1" stop-color="#ff3d81"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6a2b" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffd9a0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ff3d81" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="380" rx="28"/></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .pair { opacity: 0; animation: show 12s infinite; }
+      .p2 { animation-delay: 3s; } .p3 { animation-delay: 6s; } .p4 { animation-delay: 9s; }
+      @keyframes show { 0% { opacity: 0; } 4% { opacity: 1; } 22% { opacity: 1; } 26% { opacity: 0; } 100% { opacity: 0; } }
+      .sweep { animation: sweep 6s linear infinite; }
+      @keyframes sweep { from { transform: translateX(-400px); } to { transform: translateX(1300px); } }
+      .dot { animation: pulse 2.4s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="380" fill="url(#bg)"/>
+
+    <!-- faded Rust symbols in the background -->
+    <g class="mono" fill="#ff6a2b" opacity="0.10" font-size="64" font-weight="700">
+      <text x="40" y="90">&amp;mut</text>
+      <text x="930" y="96">::&lt;T&gt;</text>
+      <text x="400" y="345">=&gt;</text>
+      <text x="1010" y="330">'a</text>
+      <text x="520" y="70">-&gt;</text>
+      <text x="610" y="350">?;</text>
+    </g>
+
+    <!-- the coat of primer sweeping across -->
+    <rect class="sweep" x="0" y="0" width="300" height="380" fill="url(#coat)" opacity="0.18"/>
+
+    <text class="sans" x="80" y="170" font-size="124" font-weight="800" fill="url(#hot)" letter-spacing="-3">primer</text>
+    <text class="sans" x="86" y="226" font-size="38" font-weight="600" fill="#ffe9d2">Rust, in words.</text>
+    <text class="sans" x="86" y="268" font-size="22" fill="#d9b9a3">Read it like a sentence. Convert it back without losing a byte.</text>
+
+    <!-- one symbol at a time turning into its word -->
+    <g class="mono" font-size="28" font-weight="700">
+      <rect x="640" y="118" width="480" height="96" rx="18" fill="#000" opacity="0.35"/>
+      <rect x="640" y="118" width="480" height="96" rx="18" fill="none" stroke="url(#hot)" stroke-width="2"/>
+      <g class="pair">
+        <text x="680" y="178" fill="#8f6f5e">&amp;mut x</text>
+        <text x="850" y="178" fill="#ff6a2b">→</text>
+        <text x="900" y="178" fill="#ffe9d2">borrow mut x</text>
+      </g>
+      <g class="pair p2">
+        <text x="680" y="178" fill="#8f6f5e">-&gt; T</text>
+        <text x="850" y="178" fill="#ff6a2b">→</text>
+        <text x="900" y="178" fill="#ffe9d2">gives T</text>
+      </g>
+      <g class="pair p3">
+        <text x="680" y="178" fill="#8f6f5e">a &amp;&amp; !b</text>
+        <text x="850" y="178" fill="#ff6a2b">→</text>
+        <text x="900" y="178" fill="#ffe9d2">a and not b</text>
+      </g>
+      <g class="pair p4">
+        <text x="680" y="178" fill="#8f6f5e">'static</text>
+        <text x="850" y="178" fill="#ff6a2b">→</text>
+        <text x="900" y="178" fill="#ffe9d2">life static</text>
+      </g>
+    </g>
+
+    <g class="sans" font-size="20" font-weight="600" fill="#ffe9d2">
+      <circle class="dot" cx="92" cy="322" r="6" fill="#ffb347"/>
+      <text x="108" y="329">main.rs</text>
+      <text x="196" y="329" fill="#ff6a2b">⇄</text>
+      <circle class="dot" cx="240" cy="322" r="6" fill="#ff3d81"/>
+      <text x="256" y="329">main.er</text>
+    </g>
+  </g>
+</svg>
